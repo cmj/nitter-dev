@@ -530,7 +530,7 @@ proc parseGraphConversation*(js: JsonNode; tweetId: string): Conversation =
           elif thread.content.len > 0:
             result.replies.content.add thread
         elif entryId.startsWith("cursor-bottom"):
-          result.replies.bottom = e{"content", "itemContent", "value"}.getStr
+          result.replies.bottom = e{"content", "value"}.getStr
 
 proc parseGraphTimeline*(js: JsonNode; root: string; after=""): Profile =
   result = Profile(tweets: Timeline(beginning: after.len == 0))
