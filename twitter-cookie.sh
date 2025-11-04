@@ -89,13 +89,13 @@ fi
 auth_token=$(sed -En 's/.*auth_token\t(.*)/\1/p' "${cookie}")
 ct0=$(sed -En 's/.*ct0\t(.*)/\1/p' "${cookie}")
 
-[[ "$debug" -eq 1 ]] && echo -e "\n\n\e[0;32m#### written to\e[0m cookies.json\n\
---- nitter.conf (https://github.com/cmj/nitter/tree/cookie_header) ---\n\
-cookieHeader = \"ct0=${ct0}; auth_token=${auth_token}\"\n\
-xCsrfToken = \"${ct0}\"\n\
---- cookies.json (https://github.com/d60/twikit/issues/227) ---"
+#[[ "$debug" -eq 1 ]] && echo -e "\n\n\e[0;32m#### written to\e[0m cookies.json\n\
+echo "--- Add this to nitter.conf ---"
+echo "cookieHeader = \"ct0=${ct0}; auth_token=${auth_token}\""
+echo "xCsrfToken = \"${ct0}\""
+#--- cookies.json (https://github.com/d60/twikit/issues/227) ---"
 # ugly way to convert netscape cookie to json, but works
-sed -En 's/"/\\"/g;s/.*twitter.*\t.*\t(.*)\t(.*)/"\1":"\2",/p' "${cookie}" | tr -d '\n' | sed 's/^/\{/;s/,$/\}/' | jq -c | tee cookies.json
+#sed -En 's/"/\\"/g;s/.*twitter.*\t.*\t(.*)\t(.*)/"\1":"\2",/p' "${cookie}" | tr -d '\n' | sed 's/^/\{/;s/,$/\}/' | jq -c | tee cookies.json
 
 # remove temporary cookie file
 rm -r "${cookie}"
