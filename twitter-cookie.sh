@@ -6,7 +6,7 @@
 
 username="$1"
 password="$2"
-curl_="curl_ff117" # set curl, or curl-impersonate wrapper (curl_chrome100, curl_ff117, curl_chrome99_android, etc)
+curl_="curl" # set curl, or curl-impersonate wrapper (curl_chrome100, curl_ff117, curl_chrome99_android, etc)
 debug=0 # [0|1] print responses 
 totp_code="$3"
 cookie="cookies.txt" # tempfile for cookie jar
