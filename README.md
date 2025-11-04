@@ -96,16 +96,16 @@ along with the scss and md files.
 ```bash
 # useradd -m nitter
 # su nitter
-$ git clone https://github.com/zedeus/nitter
+$ git clone https://github.com/cmj/nitter
 $ cd nitter
+$ git checkout cookie_header
 $ nimble build -d:release
 $ nimble scss
 $ nimble md
 $ cp nitter.example.conf nitter.conf
+$ ./twitter-cookie.sh <username> <password> [optional <totp_code> or wait for prompt]
+# copy output to nitter.conf
 ```
-
-Edit `nitter.conf` with your `x-csrf-token` and `auth_token` - found in headers using
-browser devtools while logged into Twitter.
 
 Set your hostname, port, HMAC key, https (must be correct for cookies), and
 Redis info in `nitter.conf`. To run Redis, either run
