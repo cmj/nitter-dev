@@ -54,6 +54,7 @@ proc genHeaders*(url, oauthToken, oauthTokenSecret: string): HttpHeaders =
     "connection": "keep-alive",
     "authorization": header,
     "content-type": "application/json",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0",
     "x-twitter-active-user": "yes",
     "authority": "api.twitter.com",
     "accept-encoding": "gzip",
